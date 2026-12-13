@@ -40,8 +40,8 @@ _start: # Inicializa sp, seta interrupções e chama a função main
     csrw mscratch, t0 # mscratch <= t0
 
     # Configura GPT
-    li t0, 361
-    sw t0, temp_interromper(s0) # Interrompe a cada 361ms
+    li t0, 100
+    sw t0, temp_interromper(s0) # Interrompe a cada 100ms
 
     # Habilita interrupções externas
     csrr t1, mie # Seta o bit 11 (MEIE)
@@ -86,12 +86,12 @@ gpt_isr:
     # Incrementa o tempo global
     la t0, _system_time
     lw t1, 0(t0)
-    addi t1, t1, 361
+    addi t1, t1, 100
     sw t1, 0(t0)
 
     # Reprograma GPT
     li t2, base_gpt
-    li t3, 361
+    li t3, 100
     sw t3, temp_interromper(t2)
 
     # Restaura contexto
